@@ -1,10 +1,10 @@
+using LibraryApp.Models;
+
 namespace LibraryApp.Repositories;
 
-public interface IRepository<T>
+public interface IBookRepository : IRepository<Book>
 {
-    T? GetById(int id);
-    IEnumerable<T> GetAll();
-    void Add(T entity);
-    void Update(T entity);
-    void Delete(int id);
+    IEnumerable<Book> GetByAuthor(string author);
+    IEnumerable<Book> GetByPriceRange(decimal min, decimal max);
+    IEnumerable<Book> GetByYear(int year);
 }
